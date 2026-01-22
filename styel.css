@@ -1,0 +1,355 @@
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  font-family: "Cairo", sans-serif;
+  background: #ce0707d1;
+}
+
+/* ===== HEADER ===== */
+.top-header {
+  height: 100px;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #fff;
+  background: linear-gradient(90deg, #313131 0%, #4442429c 50%, #252323 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* خطوط مائلة */
+.top-header::before,
+.top-header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    transparent 45%,
+    rgba(255, 255, 255, 0.06) 50%,
+    transparent 55%
+  );
+  pointer-events: none;
+}
+
+/* ===== LEFT ===== */
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 14px;
+}
+
+.header-left i {
+  color: #e6b000;
+  margin-left: 12px;
+}
+
+.lang {
+  color: #e6b000;
+  font-weight: bold;
+}
+
+.icon-text {
+  color: #fff;
+  text-decoration: none;
+  display: flex;
+  font-size: 20px;
+  align-items: center;
+}
+
+.hotline span {
+  display: block;
+  font-size: 12px;
+  color: #e6b000;
+}
+
+.hotline strong {
+  font-size: 26px;
+}
+
+/* ===== CENTER MENU ===== */
+.header-center {
+  display: flex;
+  gap: 16px;
+  position: relative;
+  z-index: 2;
+  left: -65px;
+}
+
+.nav-btn {
+  color: #fff;
+  text-decoration: none;
+  padding: 8px 26px;
+  border: 2px solid #e6b000;
+  background: rgba(0, 0, 0, 0.7);
+  transition: 0.3s ease;
+  font-size: 18px;
+
+  clip-path: polygon(12% 0%, 100% 0%, 88% 100%, 0% 100%);
+}
+
+.nav-btn i {
+  margin-inline-start: 8px;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+  background: #e6b000;
+  color: #000;
+}
+
+/* ===== RIGHT ===== */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+}
+
+/* العنصر اللي بيتحرك */
+.logo-anim {
+  animation: logoFloat 3s ease-in-out infinite;
+}
+
+/* الصورة نفسها */
+.header-right img {
+  height: 60px;
+  width: 80px;
+  object-fit: contain;
+  border-radius: 20px;
+  animation: logoFloat 4s ease-in-out infinite;
+  transition: 0.7s ease;
+}
+
+/* Hover */
+.logo-anim img:hover {
+  transform: scale(1.15) rotate(-6deg);
+}
+.header-right strong {
+  color: #ffd100;
+  font-size: 30px;
+  font-weight: 900;
+  display: inline-block;
+  animation: textFloat 3s ease-in-out infinite;
+  text-shadow: 0 0 8px rgba(247, 5, 5, 0.959);
+}
+
+@keyframes logoFloat {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.section {
+  width: 100%;
+  height: 420px;
+  overflow: hidden;
+  position: relative;
+  margin-top: 50px;
+}
+
+.imaing {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+.imaing img {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  animation: slider 8s infinite;
+  border-radius: 20px;
+  box-shadow: 0 0 40px rgba(231, 227, 227, 0.795);
+  will-change: opacity, transform;
+}
+
+.imaing img:nth-child(2) {
+  animation-delay: 4s;
+}
+@keyframes slider {
+  0% {
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  45% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/*تنسيق افضل العروض */
+
+.offers {
+  padding: 50px 30px;
+}
+.section-title {
+  color: #fff;
+  padding: 10px 22px;
+  text-align: right;
+  margin-bottom: 30px;
+  position: relative;
+  top: 30px;
+  font-size: 28px;
+}
+
+.best-link {
+  color: #000;
+  background: #f1e208;
+  padding: 10px 22px;
+  border-radius: 25px;
+  font-size: 18px;
+  position: relative;
+  top: -35px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.best-link:hover {
+  background: #fff;
+  color: #000;
+}
+
+.offers-scroll {
+  display: flex;
+  gap: 20px;
+  overflow-x: hidden;
+  padding: 20px;
+  cursor: grab;
+}
+
+.offers-scroll:active {
+  cursor: grabbing;
+}
+
+.offers-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.offer-card {
+  position: relative;
+  background: #ffffff;
+  border-radius: 20px;
+
+  transition: 0.4s ease;
+  border: 1px solid rgba(12, 9, 9, 0.979);
+}
+.offer-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 50px rgba(184, 184, 184, 0.521);
+}
+
+.offer-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: #ffd100;
+  color: #000;
+  padding: 6px 14px;
+  border-radius: 30px;
+  font-weight: bold;
+  font-size: 14px;
+}
+.price {
+  position: absolute;
+  bottom: -10px;
+  right: 25px;
+  color: #ffd400;
+  font-size: 32px;
+  font-weight: 900;
+}
+.price small {
+  font-size: 14px;
+  margin-left: 3px;
+}
+
+.footer {
+  width: 100%;
+  height: 40px;
+  background: #000;
+  color: #fff;
+  border-top: 1px solid rgba(255, 209, 0, 0.2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  gap: 10px;
+  padding: 10px 12px;
+}
+
+.btnon {
+  color: #e6b000;
+  text-decoration: none;
+  font-size: 20px;
+  padding: 8px 8px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+a:focus {
+  outline: 2px dashed #ffd100;
+  outline-offset: 4px;
+}
+
+.btnon:hover {
+  color: #fff;
+}
+
+.footer p {
+  font-size: 12px;
+}
+
+.author {
+  color: #000fe6;
+  font-weight: bold;
+}
+.spanon {
+  text-align: center;
+}
+
+.author {
+  display: inline-block;
+  animation: moveLR 3s ease-in-out infinite;
+  color: #e6b000;
+  font-weight: bold;
+}
+
+@keyframes moveLR {
+  0% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(15px); /* المسافة */
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
